@@ -130,9 +130,9 @@ I love building scalable APIs, working with databases, and exploring cloud techn
 <span class="text-muted-foreground">Run 'projects' to view full details</span>`,
         contact: `
 <span class="text-emerald-400">// contact.yml</span>
-github: <span class="text-green-400">https://github.com/username</span>
-linkedin: <span class="text-green-400">https://linkedin.com/in/username</span>
-email: <span class="text-green-400">your.email@example.com</span>`,
+github: <span class="text-green-400">https://github.com/majidonaisy</span>
+linkedin: <span class="text-green-400">https://linkedin.com/in/majid-onaisy-871676204</span>
+email: <span class="text-green-400">onaisym4@gmail.com</span>`,
       };
 
       if (!section) {
@@ -163,7 +163,7 @@ email: <span class="text-green-400">your.email@example.com</span>`,
     name: "github",
     description: "Open GitHub profile",
     action: (_, helpers) => {
-      helpers.openUrl("https://github.com/username");
+      helpers.openUrl("https://github.com/majidonaisy");
       return '<span class="text-green-400">→ Opening GitHub profile...</span>';
     },
   },
@@ -171,7 +171,7 @@ email: <span class="text-green-400">your.email@example.com</span>`,
     name: "linkedin",
     description: "Open LinkedIn profile",
     action: (_, helpers) => {
-      helpers.openUrl("https://linkedin.com/in/username");
+      helpers.openUrl("https://www.linkedin.com/in/majid-onaisy-871676204/");
       return '<span class="text-green-400">→ Opening LinkedIn profile...</span>';
     },
   },
@@ -180,7 +180,7 @@ email: <span class="text-green-400">your.email@example.com</span>`,
     description: "Show email address",
     action: () => {
       return `
-<span class="text-green-400">Email:</span> your.email@example.com
+<span class="text-green-400">Email:</span> onaisym4@gmail.com
 <span class="text-muted-foreground">Click to copy or use 'mailto' to open email client</span>`;
     },
   },
@@ -188,7 +188,7 @@ email: <span class="text-green-400">your.email@example.com</span>`,
     name: "mailto",
     description: "Open email client",
     action: (_, helpers) => {
-      helpers.openUrl("mailto:your.email@example.com");
+      helpers.openUrl("mailto:onaisym4@gmail.com");
       return '<span class="text-green-400">→ Opening email client...</span>';
     },
   },

@@ -8,7 +8,7 @@ import Image from "next/image";
 
 function SkillBadge({ skill }: { skill: string }) {
   return (
-    <span className="inline-flex items-center px-3 py-1 text-sm font-mono bg-green-500/10 text-green-400 border border-green-500/30 rounded-md hover:bg-green-500/20 hover:border-green-500/50 transition-all duration-200">
+    <span className="inline-flex items-center px-2 sm:px-3 py-0.5 sm:py-1 text-xs sm:text-sm font-mono bg-green-500/10 text-green-400 border border-green-500/30 rounded-md hover:bg-green-500/20 hover:border-green-500/50 transition-all duration-200">
       {skill}
     </span>
   );
@@ -19,14 +19,14 @@ function IconMarquee({ icons }: { icons: TechIcon[] }) {
   const triplicatedIcons = [...icons, ...icons, ...icons];
 
   return (
-    <div className="relative overflow-hidden py-4 mt-4">
+    <div className="relative overflow-hidden py-3 sm:py-4 mt-3 sm:mt-4">
       {/* Fade edges */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
 
       {/* Moving icons track - CSS animation for smooth infinite scroll */}
       <div
-        className="flex gap-8 items-center animate-marquee"
+        className="flex gap-4 sm:gap-8 items-center animate-marquee"
         style={{
           width: "fit-content",
           animationDuration: `${icons.length * 4}s`,
@@ -35,19 +35,19 @@ function IconMarquee({ icons }: { icons: TechIcon[] }) {
         {triplicatedIcons.map((tech, idx) => (
           <div
             key={`${tech.name}-${idx}`}
-            className="flex flex-col items-center gap-2 min-w-[70px]"
+            className="flex flex-col items-center gap-1.5 sm:gap-2 min-w-[50px] sm:min-w-[70px]"
           >
-            <div className="relative w-10 h-10 flex items-center justify-center bg-green-500/10 rounded-lg border border-green-500/20 p-2 hover:border-green-500/40 hover:bg-green-500/20 transition-all duration-200">
+            <div className="relative w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center bg-green-500/10 rounded-lg border border-green-500/20 p-1.5 sm:p-2 hover:border-green-500/40 hover:bg-green-500/20 transition-all duration-200">
               <Image
                 src={tech.icon}
                 alt={tech.name}
                 width={24}
                 height={24}
-                className="object-contain"
+                className="object-contain w-5 h-5 sm:w-6 sm:h-6"
                 unoptimized
               />
             </div>
-            <span className="text-[10px] font-mono text-muted-foreground whitespace-nowrap">
+            <span className="text-[8px] sm:text-[10px] font-mono text-muted-foreground whitespace-nowrap">
               {tech.name}
             </span>
           </div>
@@ -106,21 +106,23 @@ function SkillLayerCard({
       <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-green-500/0 via-green-500/5 to-green-500/0 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
       {/* Header */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 flex items-center justify-center">
+      <div className="flex items-center justify-between mb-2 sm:mb-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="w-6 h-6 sm:w-8 sm:h-8 flex items-center justify-center">
             <Image
               src={layer.icon}
               alt={layer.name}
               width={28}
               height={28}
-              className="object-contain"
+              className="object-contain w-5 h-5 sm:w-7 sm:h-7"
               unoptimized
             />
           </div>
-          <h3 className="text-lg font-semibold text-foreground font-sans">
+          <h3 className="text-base sm:text-lg font-semibold text-foreground font-sans">
             {layer.name}
-            <span className="text-green-400 ml-2 text-sm font-mono">Layer</span>
+            <span className="text-green-400 ml-1 sm:ml-2 text-xs sm:text-sm font-mono">
+              Layer
+            </span>
           </h3>
         </div>
         <motion.div
@@ -145,7 +147,7 @@ function SkillLayerCard({
       </div>
 
       {/* Skills badges */}
-      <div className="flex flex-wrap gap-2 mb-2">
+      <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2">
         {layer.skills.map((skill) => (
           <SkillBadge key={skill} skill={skill} />
         ))}
@@ -161,8 +163,8 @@ function SkillLayerCard({
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="pt-4 mt-4 border-t border-green-500/20">
-              <p className="text-sm text-muted-foreground leading-relaxed font-mono">
+            <div className="pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-green-500/20">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-mono">
                 <span className="text-green-400">{">"}</span>{" "}
                 {layer.description}
               </p>

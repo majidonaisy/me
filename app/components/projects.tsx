@@ -93,12 +93,12 @@ export function Projects() {
         </motion.div>
 
         {/* Projects with scroll track */}
-        <div ref={containerRef} className="relative pl-16 md:pl-20">
+        <div ref={containerRef} className="relative md:pl-20">
           {/* Scroll train track */}
           <ScrollTrain containerRef={containerRef} />
 
-          {/* Projects list - single column for train effect */}
-          <div className="space-y-6">
+          {/* Projects list */}
+          <div className="space-y-4 md:space-y-6">
             {projects.map((project, index) => (
               <ProjectCard key={project.id} project={project} index={index} />
             ))}
@@ -114,7 +114,7 @@ export function Projects() {
           className="text-center mt-12"
         >
           <a
-            href="https://github.com/username"
+            href="https://github.com/majidonaisy"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-green-400 transition-colors"

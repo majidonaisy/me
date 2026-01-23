@@ -82,7 +82,7 @@ export function Hero() {
         </div>
 
         {/* Terminal hint */}
-        <p className="mt-12 font-mono text-xs text-muted-foreground/60">
+        <p className="mt-8 sm:mt-12 font-mono text-[10px] sm:text-xs text-muted-foreground/60">
           <span className="text-green-400/60">tip:</span> Try the interactive
           terminal below
         </p>

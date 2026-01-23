@@ -8,14 +8,14 @@ export function About() {
       <Card className="border-green-500/20 bg-card/50 backdrop-blur-sm">
         <CardContent className="p-6 md:p-8">
           {/* Terminal-styled content */}
-          <div className="font-mono space-y-6">
+          <div className="font-mono space-y-4 sm:space-y-6">
             {/* whoami command */}
-            <div className="space-y-2">
-              <p className="text-[0.95rem]">
+            <div className="space-y-1.5 sm:space-y-2">
+              <p className="text-sm sm:text-[0.95rem]">
                 <span className="text-green-400">$</span>{" "}
                 <span className="text-green-400">whoami</span>
               </p>
-              <p className="text-[0.9rem] leading-relaxed text-foreground/90 pl-4">
+              <p className="text-xs sm:text-[0.9rem] leading-relaxed text-foreground/90 pl-3 sm:pl-4">
                 Majid Onaisy — Junior Full-Stack Developer with a passion for
                 building elegant, performant web applications. Backend-focused
                 but comfortable across the entire stack.
@@ -23,13 +23,13 @@ export function About() {
             </div>
 
             {/* cat about.txt command */}
-            <div className="space-y-2">
-              <p className="text-[0.95rem]">
+            <div className="space-y-1.5 sm:space-y-2">
+              <p className="text-sm sm:text-[0.95rem]">
                 <span className="text-green-400">$</span>{" "}
                 <span className="text-green-400">cat</span>{" "}
                 <span className="text-muted-foreground">about.txt</span>
               </p>
-              <div className="text-[0.9rem] leading-relaxed text-foreground/90 pl-4 space-y-3">
+              <div className="text-xs sm:text-[0.9rem] leading-relaxed text-foreground/90 pl-3 sm:pl-4 space-y-2 sm:space-y-3">
                 <p>
                   I&apos;m a developer who loves turning complex problems into
                   simple, beautiful solutions. My journey started with curiosity
@@ -50,13 +50,13 @@ export function About() {
             </div>
 
             {/* cat interests.txt command */}
-            <div className="space-y-2">
-              <p className="text-[0.95rem]">
+            <div className="space-y-1.5 sm:space-y-2">
+              <p className="text-sm sm:text-[0.95rem]">
                 <span className="text-green-400">$</span>{" "}
                 <span className="text-green-400">cat</span>{" "}
                 <span className="text-muted-foreground">interests.txt</span>
               </p>
-              <div className="text-[0.9rem] leading-relaxed text-foreground/90 pl-4">
+              <div className="text-xs sm:text-[0.9rem] leading-relaxed text-foreground/90 pl-3 sm:pl-4">
                 <ul className="list-none space-y-1">
                   <li>
                     <span className="text-green-400">→</span> Backend
@@ -83,12 +83,12 @@ export function About() {
             </div>
 
             {/* status command */}
-            <div className="border-t border-green-500/20 pt-4 mt-6">
-              <p className="text-[0.85rem] text-muted-foreground">
+            <div className="border-t border-green-500/20 pt-3 sm:pt-4 mt-4 sm:mt-6">
+              <p className="text-[0.75rem] sm:text-[0.85rem] text-muted-foreground">
                 <span className="text-green-400">$</span>{" "}
                 <span className="text-green-400">status</span>
-                <span className="ml-4">
-                  <span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse" />
+                <span className="ml-2 sm:ml-4">
+                  <span className="inline-block w-2 h-2 rounded-full bg-green-500 mr-1.5 sm:mr-2 animate-pulse" />
                   Available for opportunities
                 </span>
               </p>

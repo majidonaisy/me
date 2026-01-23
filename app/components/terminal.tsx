@@ -252,38 +252,38 @@ export function Terminal({ onClose, isOpen = true }: TerminalProps) {
       onClick={focusInput}
     >
       {/* Terminal Header */}
-      <div className="flex items-center justify-between border-b border-muted bg-muted/50 px-4 py-2">
+      <div className="flex items-center justify-between border-b border-muted bg-muted/50 px-3 sm:px-4 py-2">
         <div className="flex items-center gap-2">
           <div className="flex gap-1.5">
             <button
               onClick={onClose}
-              className="h-3 w-3 rounded-full bg-red-500 transition-opacity hover:opacity-80"
+              className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-red-500 transition-opacity hover:opacity-80"
               aria-label="Close terminal"
             />
             <button
-              className="h-3 w-3 rounded-full bg-yellow-500 transition-opacity hover:opacity-80"
+              className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-yellow-500 transition-opacity hover:opacity-80"
               aria-label="Minimize"
             ></button>
             <button
-              className="h-3 w-3 rounded-full bg-green-500 transition-opacity hover:opacity-80"
+              className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-green-500 transition-opacity hover:opacity-80"
               aria-label="Maximize"
             ></button>
           </div>
         </div>
-        <span className="font-mono text-xs text-muted-foreground">
+        <span className="font-mono text-[10px] sm:text-xs text-muted-foreground">
           guest@portfolio:~
         </span>
         <div className="flex gap-2">
-          <Minus className="h-4 w-4 text-muted-foreground" />
-          <Square className="h-3 w-3 text-muted-foreground" />
-          <X className="h-4 w-4 text-muted-foreground" />
+          <Minus className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
+          <Square className="h-2.5 w-2.5 sm:h-3 sm:w-3 text-muted-foreground" />
+          <X className="h-3 w-3 sm:h-4 sm:w-4 text-muted-foreground" />
         </div>
       </div>
 
       {/* Terminal Output */}
       <div
         ref={outputRef}
-        className="h-80 overflow-y-auto bg-background/50 p-4 font-mono text-sm md:h-96"
+        className="h-64 overflow-y-auto bg-background/50 p-3 font-mono text-xs sm:text-sm sm:p-4 md:h-96"
       >
         {lines.map((line) => (
           <div
@@ -294,12 +294,12 @@ export function Terminal({ onClose, isOpen = true }: TerminalProps) {
         ))}
 
         {/* Input Line */}
-        <div className="flex items-center">
+        <div className="flex items-start sm:items-center flex-wrap sm:flex-nowrap">
           <span
-            className="whitespace-pre"
+            className="whitespace-pre text-xs sm:text-sm"
             dangerouslySetInnerHTML={{
               __html:
-                '<span class="text-green-400">guest@portfolio</span>:<span class="text-emerald-400">~</span>$ ',
+                '<span class="text-green-400">guest</span>:<span class="text-emerald-400">~</span>$ ',
             }}
           />
           <div className="relative flex-1">
@@ -333,11 +333,16 @@ export function Terminal({ onClose, isOpen = true }: TerminalProps) {
       </div>
 
       {/* Terminal Footer */}
-      <div className="border-t border-muted bg-muted/30 px-4 py-1.5">
-        <p className="font-mono text-xs text-muted-foreground">
-          <span className="text-green-400/70">Tab</span> autocomplete •{" "}
-          <span className="text-green-400/70">↑↓</span> history •{" "}
-          <span className="text-green-400/70">Ctrl+L</span> clear
+      <div className="border-t border-muted bg-muted/30 px-3 sm:px-4 py-1.5">
+        <p className="font-mono text-[10px] sm:text-xs text-muted-foreground">
+          <span className="hidden sm:inline">
+            <span className="text-green-400/70">Tab</span> autocomplete •{" "}
+            <span className="text-green-400/70">↑↓</span> history •{" "}
+            <span className="text-green-400/70">Ctrl+L</span> clear
+          </span>
+          <span className="sm:hidden">
+            Type <span className="text-green-400/70">help</span> for commands
+          </span>
         </p>
       </div>
     </Card>

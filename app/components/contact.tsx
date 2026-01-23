@@ -17,22 +17,22 @@ const protocols: Protocol[] = [
   {
     id: 1,
     name: "Email",
-    action: "majid@example.com",
-    url: "mailto:majid@example.com",
+    action: "onaisym4@gmail.com",
+    url: "mailto:onaisym4@gmail.com",
     type: "email",
   },
   {
     id: 2,
     name: "GitHub",
     action: "View Profile",
-    url: "https://github.com/username",
+    url: "https://github.com/majidonaisy",
     type: "link",
   },
   {
     id: 3,
     name: "LinkedIn",
     action: "Connect",
-    url: "https://linkedin.com/in/username",
+    url: "https://www.linkedin.com/in/majid-onaisy-871676204/",
     type: "link",
   },
   {
@@ -142,18 +142,18 @@ export function Contact() {
   return (
     <div ref={containerRef} className="mx-auto max-w-2xl px-4">
       <Card className="border-green-500/20 bg-card/50 backdrop-blur-sm overflow-hidden">
-        <div className="p-6 md:p-8 font-mono text-sm">
+        <div className="p-4 sm:p-6 md:p-8 font-mono text-xs sm:text-sm">
           {/* SSH Command */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: stage >= 1 ? 1 : 0 }}
-            className="mb-4"
+            className="mb-3 sm:mb-4 flex flex-wrap"
           >
             <span className="text-green-400">$</span>{" "}
             <span className="text-foreground">ssh</span>{" "}
             <span className="text-green-400">connect</span>
             <span className="text-muted-foreground">@</span>
-            <span className="text-green-400">majid.dev</span>
+            <span className="text-green-400 break-all">majid.dev</span>
           </motion.div>
 
           {/* Connection status */}
@@ -199,7 +199,7 @@ export function Contact() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: stage >= 4 ? 1 : 0 }}
-            className="mb-6 space-y-2 pl-2"
+            className="mb-4 sm:mb-6 space-y-1.5 sm:space-y-2 pl-0 sm:pl-2"
           >
             {protocols.map((protocol, index) => (
               <motion.button
@@ -212,7 +212,7 @@ export function Contact() {
                 transition={{ delay: index * 0.1, duration: 0.3 }}
                 onClick={() => handleProtocolSelect(protocol)}
                 className={`
-                  block w-full text-left py-1.5 px-3 rounded transition-all duration-200
+                  block w-full text-left py-1.5 sm:py-1.5 px-2 sm:px-3 rounded transition-all duration-200
                   hover:bg-green-500/10 hover:border-l-2 hover:border-green-500
                   ${selectedProtocol === protocol.id ? "bg-green-500/20 border-l-2 border-green-500" : "border-l-2 border-transparent"}
                 `}
@@ -220,9 +220,15 @@ export function Contact() {
                 <span className="text-muted-foreground">[</span>
                 <span className="text-green-400">{protocol.id}</span>
                 <span className="text-muted-foreground">]</span>
-                <span className="text-foreground ml-2">{protocol.name}</span>
-                <span className="text-muted-foreground mx-3">→</span>
-                <span className="text-green-400/80">{protocol.action}</span>
+                <span className="text-foreground ml-1.5 sm:ml-2">
+                  {protocol.name}
+                </span>
+                <span className="text-muted-foreground mx-1.5 sm:mx-3 hidden xs:inline">
+                  →
+                </span>
+                <span className="text-green-400/80 hidden sm:inline">
+                  {protocol.action}
+                </span>
               </motion.button>
             ))}
           </motion.div>
@@ -231,9 +237,11 @@ export function Contact() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: stage >= 5 ? 1 : 0 }}
-            className="flex items-center gap-2"
+            className="flex items-center gap-1.5 sm:gap-2 flex-wrap"
           >
-            <span className="text-foreground">Select protocol</span>
+            <span className="text-foreground text-xs sm:text-sm">
+              Select protocol
+            </span>
             <span className="text-muted-foreground">[1-4]:</span>
             <div className="relative">
               <input
@@ -255,19 +263,23 @@ export function Contact() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: stage >= 3 ? 1 : 0 }}
-            className="mt-6 pt-4 border-t border-green-500/20 flex items-center justify-between text-xs"
+            className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-green-500/20 flex items-center justify-between text-[10px] sm:text-xs"
           >
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
               <span className="text-muted-foreground">
-                Secure connection active
+                <span className="hidden sm:inline">
+                  Secure connection active
+                </span>
+                <span className="sm:hidden">Connected</span>
               </span>
             </div>
             <span className="text-muted-foreground">
-              ping: <span className="text-green-400">24ms</span>
+              <span className="hidden sm:inline">ping: </span>
+              <span className="text-green-400">24ms</span>
             </span>
           </motion.div>
         </div>
@@ -279,10 +291,13 @@ export function Contact() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
         transition={{ delay: 4 }}
-        className="text-center mt-6 text-xs text-muted-foreground font-mono"
+        className="text-center mt-4 sm:mt-6 text-[10px] sm:text-xs text-muted-foreground font-mono px-2"
       >
-        <span className="text-green-400/60">~</span> Click a protocol or type
-        its number to connect
+        <span className="text-green-400/60">~</span>{" "}
+        <span className="hidden sm:inline">
+          Click a protocol or type its number to connect
+        </span>
+        <span className="sm:hidden">Tap a protocol to connect</span>
       </motion.p>
     </div>
   );

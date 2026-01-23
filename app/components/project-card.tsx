@@ -26,12 +26,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Subtle hover glow overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-green-500/0 via-green-500/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-        <CardContent className="relative p-5">
+        <CardContent className="relative p-4 sm:p-5">
           {/* Header */}
-          <div className="flex items-start justify-between gap-4 mb-3">
-            <div className="flex items-center gap-2">
-              <span className="text-green-400 font-mono text-sm">▹</span>
-              <h3 className="font-semibold text-foreground font-sans">
+          <div className="flex items-start justify-between gap-2 sm:gap-4 mb-2 sm:mb-3">
+            <div className="flex items-center gap-2 min-w-0 flex-1">
+              <span className="text-green-400 font-mono text-xs sm:text-sm shrink-0">
+                ▹
+              </span>
+              <h3 className="font-semibold text-foreground font-sans text-sm sm:text-base truncate">
                 {project.title}
               </h3>
             </div>
@@ -64,16 +66,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
 
           {/* Description */}
-          <p className="text-sm text-muted-foreground leading-relaxed mb-4 font-mono">
+          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-3 sm:mb-4 font-mono line-clamp-3 sm:line-clamp-none">
             {project.description}
           </p>
 
           {/* Technologies */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="text-xs font-mono px-2 py-0.5 rounded bg-green-500/10 text-green-400/80 border border-green-500/20"
+                className="text-[10px] sm:text-xs font-mono px-1.5 sm:px-2 py-0.5 rounded bg-green-500/10 text-green-400/80 border border-green-500/20"
               >
                 {tech}
               </span>
